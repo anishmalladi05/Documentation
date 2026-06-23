@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anish Malladi — Design Process</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0f0f0f;
+      --surface:   #1a1a1a;
+      --border:    #2e2e2e;
+      --accent:    #c8a96e;      /* warm brass */
+      --text:      #e8e3da;
+      --muted:     #6b6560;
+      --serif:     'DM Serif Display', Georgia, serif;
+      --sans:      'DM Sans', system-ui, sans-serif;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 72px 40px 56px;
+      max-width: 1100px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.65;
+    }
+
+    /* ── Grid ── */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 40px 80px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      padding: 18px 22px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .card-index {
+      font-family: var(--serif);
+      font-size: 0.8rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .card-link {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      border-radius: 3px;
+      padding: 3px 8px;
+      opacity: 0.7;
+      transition: opacity 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .card-link:hover {
+      opacity: 1;
+    }
+
+    .card-iframe-wrap {
+      overflow: hidden;
+      height: 80vh;
+      background: #fff;
+    }
+
+    .card iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #fff;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 720px) {
+      header { padding: 48px 24px 40px; }
+      main   { padding: 36px 24px 60px; }
+      .grid  { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="eyebrow">Design Process</p>
+    <h1>Anish<br><em>Malladi</em></h1>
+    <p class="subtitle">Documentation on the design and engineering process behind my projects. Each PDF walks through the thinking from brief to build.</p>
+  </header>
+
+  <main>
+    <p class="section-label">Project Documentation</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-index">01</span>
+          <span class="card-title">Keyboard Switch</span>
+          <a class="card-link" href="https://makerworld.com/en/models/2343181-keyswitch-v2" target="_blank" rel="noopener">MakerWorld ↗</a>
+        </div>
+        <div class="card-iframe-wrap"><iframe src="KeyBoardSwitch.pdf#zoom=page-width" title="Keyboard Switch documentation"></iframe></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-index">02</span>
+          <span class="card-title">Space Needle Lamp</span>
+          <a class="card-link" href="https://makerworld.com/en/models/2835235-space-needle-lamp-with-storage" target="_blank" rel="noopener">MakerWorld ↗</a>
+        </div>
+        <div class="card-iframe-wrap"><iframe src="SpaceNeedleLamp.pdf#zoom=page-width" title="Space Needle Lamp documentation"></iframe></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-index">03</span>
+          <span class="card-title">TOWAC</span>
+          <a class="card-link" href="https://makerworld.com/en/models/2836656-towac" target="_blank" rel="noopener">MakerWorld ↗</a>
+        </div>
+        <div class="card-iframe-wrap"><iframe src="TOWAC.pdf#zoom=page-width" title="TOWAC documentation"></iframe></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-index">04</span>
+          <span class="card-title">Space Needle</span>
+          <a class="card-link" href="https://makerworld.com/en/models/2815619-space-needle" target="_blank" rel="noopener">MakerWorld ↗</a>
+        </div>
+        <div class="card-iframe-wrap"><iframe src="SpaceNeedle.pdf#zoom=page-width" title="Space Needle documentation"></iframe></div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>
